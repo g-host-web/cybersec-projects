@@ -1,0 +1,22 @@
+#!/bin/bash
+
+read -p "Enter network prefix: " NETWORK
+
+OUTPUT="live_hosts.txt"
+
+> $OUTPUT
+
+echo "Scanning $NETWORK.0/24..."
+
+for HOST in {1..254}
+do
+    ping -c 1 -W 1 $NETWORK.$HOST > /dev/null 2>&1
+
+    if [ $? -eq 0 ]
+    then
+        echo "$NETWORK.$HOST" | tee -a $OUTPUT
+    fi
+done
+
+echo
+echo "Results saved to $OUTPUT"
