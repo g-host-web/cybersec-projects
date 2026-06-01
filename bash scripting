@@ -1,0 +1,19 @@
+#!/bin/bash
+
+read -p "Enter network prefix (e.g. 192.168.1): " NETWORK
+
+echo "Scanning $NETWORK.0/24..."
+echo "--------------------------------"
+
+for HOST in {1..254}
+do
+    ping -c 1 -W 1 $NETWORK.$HOST > /dev/null 2>&1
+
+    if [ $? -eq 0 ]
+    then
+        echo "[+] Host Up: $NETWORK.$HOST"
+    fi
+done
+
+echo "--------------------------------"
+echo "Scan Complete"
